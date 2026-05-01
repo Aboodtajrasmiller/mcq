@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمن البرمجيات – محاضرات شاملة مع اختبارات إنجليزية</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #3949ab;
+            --accent: #00bfa5;
+            --bg: #f4f5f9;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --border: #dde1e7;
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            --radius: 14px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.9;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a237e, #283593);
+            color: #fff; padding: 20px 0; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 20px rgba(26,35,126,0.3);
+        }
+        .header-inner {
+            max-width: 1300px; margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .logo { font-size: 1.7em; font-weight: 800; }
+        .nav-container {
+            background: #fff; border-bottom: 2px solid var(--border);
+            position: sticky; top: 85px; z-index: 999; overflow-x: auto; white-space: nowrap; box-shadow: var(--shadow);
+        }
+        .nav-tabs { max-width: 1300px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; }
+        .nav-tab {
+            padding: 14px 20px; cursor: pointer; font-weight: 600; font-size: 0.9em;
+            border: none; background: transparent; color: #546e7a; transition: 0.3s;
+            border-bottom: 3px solid transparent; font-family: inherit;
+        }
+        .nav-tab:hover { color: var(--primary); background: #f0f0ff; }
+        .nav-tab.active { color: var(--primary); border-bottom-color: var(--accent); background: #f5f5ff; }
+        .nav-tab .num { display: inline-block; background: var(--primary-light); color: #fff; width: 26px; height: 26px; border-radius: 50%; text-align: center; line-height: 26px; font-size: 0.8em; margin-left: 6px; }
+        .nav-tab.active .num { background: var(--accent); }
+        .main-container { max-width: 1300px; margin: 0 auto; padding: 24px 20px 60px; }
+        .lecture-section { display: none; animation: fadeSlideIn 0.45s ease; }
+        .lecture-section.active { display: block; }
+        @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        .lecture-title { font-size: 2em; font-weight: 800; color: var(--primary); margin-bottom: 20px; border-bottom: 3px solid var(--accent); padding-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+        .lecture-title .badge { background: var(--accent); color: #fff; font-size: 0.55em; padding: 6px 14px; border-radius: 20px; font-weight: 600; }
+        .card { background: var(--card); border-radius: var(--radius); padding: 28px 32px; margin: 22px 0; box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .card h2 { color: var(--primary); font-size: 1.5em; margin-bottom: 18px; border-right: 5px solid var(--accent); padding-right: 12px; }
+        .card h3 { color: #37474f; margin: 18px 0 10px; font-size: 1.2em; }
+        .card h4 { color: #455a64; margin: 12px 0 6px; }
+        .card p, .card li { color: #334; margin-bottom: 8px; }
+        .card ul, .card ol { padding-right: 26px; margin: 10px 0 18px; }
+        .highlight-box { background: #e8f5e9; border-right: 5px solid #2e7d32; padding: 18px 22px; border-radius: 0 var(--radius) var(--radius) 0; margin: 18px 0; }
+        .highlight-box.warning { background: #fff3e0; border-right-color: #f57c00; }
+        .highlight-box.danger { background: #ffebee; border-right-color: #e53935; }
+        .highlight-box.info { background: #e3f2fd; border-right-color: #1976d2; }
+        .code-example { background: #263238; color: #aed581; padding: 16px 20px; border-radius: 8px; font-family: 'Consolas', monospace; direction: ltr; text-align: left; font-size: 0.9em; margin: 14px 0; }
+        .definition-term { font-weight: 700; color: var(--primary); background: #e8eaf6; padding: 2px 8px; border-radius: 4px; }
+        .mcq-container {
+            background: #fff; border-radius: var(--radius); padding: 32px 36px; margin: 36px 0;
+            box-shadow: var(--shadow); border: 2px solid #e8eaf6;
+        }
+        .mcq-container h2 { text-align: center; color: var(--primary); margin-bottom: 20px; font-size: 1.7em; }
+        .mcq-question { margin-bottom: 24px; padding: 20px; background: #fafbff; border-radius: 12px; border: 1px solid #e8eaf6; }
+        .mcq-question p { font-weight: 700; margin-bottom: 12px; color: #1a237e; font-size: 1.05em; }
+        .mcq-option {
+            display: block; padding: 12px 18px; margin: 6px 0; border-radius: 8px; cursor: pointer;
+            transition: 0.2s; border: 2px solid #e0e0e0;
+        }
+        .mcq-option:hover { background: #e8eaf6; border-color: #7986cb; }
+        .mcq-option input { margin-left: 10px; accent-color: var(--primary); transform: scale(1.2); }
+        .mcq-option.selected { background: #e8eaf6; border-color: var(--primary); }
+        .mcq-option.correct { background: #c8e6c9 !important; border-color: #2e7d32 !important; font-weight: 600; }
+        .mcq-option.wrong { background: #ffcdd2 !important; border-color: #e53935 !important; }
+        .btn { padding: 14px 32px; border-radius: 30px; font-weight: 700; font-size: 1em; cursor: pointer; border: none; transition: 0.3s; font-family: inherit; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: #283593; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,35,126,0.35); }
+        .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: #e8eaf6; }
+        .btn-group { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 22px 0; }
+        .result-box { text-align: center; padding: 22px; border-radius: var(--radius); margin: 16px 0; font-weight: 700; font-size: 1.2em; }
+        .result-box.excellent { background: #c8e6c9; color: #1b5e20; }
+        .result-box.good { background: #dcedc8; color: #33691e; }
+        .result-box.fair { background: #fff9c4; color: #f57f17; }
+        .result-box.poor { background: #ffcdd2; color: #b71c1c; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media (max-width: 768px) {
+            .two-col { grid-template-columns: 1fr; }
+            .nav-tab { padding: 10px 12px; font-size: 0.78em; }
+        }
+        footer { text-align: center; padding: 28px; color: #888; font-size: 0.85em; border-top: 1px solid #e0e0e0; margin-top: 40px; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="header-inner">
+        <div class="logo">🛡️ أمن البرمجيات <span style="font-size:0.5em;opacity:0.8;">Software Security</span></div>
+        <div style="font-size:0.9em;">جامعة المستقبل | قسم الأمن السيبراني</div>
+    </div>
+</div>
+<div class="nav-container">
+    <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" onclick="showLecture(0)"><span class="num">1</span> المبادئ الأساسية</button>
+        <button class="nav-tab" onclick="showLecture(1)"><span class="num">2</span> العزل والصلاحيات</button>
+        <button class="nav-tab" onclick="showLecture(2)"><span class="num">3</span> نواقل الهجوم</button>
+        <button class="nav-tab" onclick="showLecture(3)"><span class="num">4</span> استراتيجيات الدفاع</button>
+        <button class="nav-tab" onclick="showLecture(4)"><span class="num">5</span> مقدمة أمن البرمجيات</button>
+        <button class="nav-tab" onclick="showLecture(5)"><span class="num">6</span> SSDLC وأمن الويب</button>
+    </div>
+</div>
+<div class="main-container" id="mainContent"></div>
+<footer>جميع الحقوق محفوظة © 2025 – شرح محاضرات أمن البرمجيات</footer>
+
+<script>
+    const lectures = [
+        // Lecture 0 – Principles (greatly expanded)
+        {
+            title: "المحاضرة الأولى: مبادئ أمن البرمجيات والنظام",
+            subtitle: "Software & System Security Principles",
+            sections: [
+                { type:'card', title:'📌 البرمجيات وأمن البرمجيات – مفاهيم تأسيسية',
+                    content:`
+                    <p><span class="definition-term">البرمجيات (Software):</span> مجموعة التعليمات والبيانات التي تجعل الحاسوب يؤدي مهاماً مفيدة. تشمل التطبيقات (مثل متصفح الويب، برامج المحاسبة) ونظام التشغيل (Windows, Linux, macOS) الذي يدير الموارد والعتاد. <strong>البرامج الثابتة (Firmware)</strong> هي برمجيات مدمجة في الأجهزة، مثل BIOS الحاسوب أو برنامج تشغيل طابعة.</p>
+                    <p><span class="definition-term">أمن البرمجيات (Software Security):</span> هو هندسة بناء تطبيقات قادرة على مقاومة الهجمات الخبيثة. يعتمد على دمج ضوابط الأمان في كل مراحل التطوير، بدءاً من التخطيط وصولاً إلى الصيانة. الهدف ليس فقط إصلاح الثغرات، بل <strong>منعها من الظهور</strong> عبر ممارسات مثل الترميز الآمن، مراجعة الكود، والاختبارات الأمنية.</p>
+                    <div class="highlight-box info">فارق جوهري: "الأمن السيبراني" يشمل الشبكات والأجهزة والبشر، بينما "أمن البرمجيات" يركز حصراً على التطبيق وبياناته وكيفية بنائه.</div>
+                    `
+                },
+                { type:'card', title:'🔐 المصادقة (Authentication) – إثبات الهوية',
+                    content:`
+                    <h3>1. المصادقة القائمة على كلمة المرور</h3>
+                    <p>أكثر الطرق شيوعاً. لتكون آمنة، يجب فرض سياسات قوة كلمة المرور (طول لا يقل عن 12 حرفاً، أحرف كبيرة وصغيرة، أرقام، رموز)، وتخزينها على شكل <strong>تجزئة (Hash)</strong> باستخدام خوارزميات بطيئة مثل bcrypt أو Argon2.</p>
+                    <h3>2. المصادقة متعددة العوامل (MFA)</h3>
+                    <p>تجمع بين عاملين أو أكثر: شيء تعرفه (كلمة مرور)، شيء تملكه (هاتف ذكي، رمز أمان)، شيء أنت عليه (بصمة، وجه، قزحية). بهذه الطريقة، حتى لو سُرقت كلمة المرور، يبقى الحساب محمياً. مثال: عند تسجيل الدخول لحساب بنكي، تتلقى رمزاً على هاتفك.</p>
+                    <h3>3. المصادقة بدون كلمة مرور (Passwordless)</h3>
+                    <p>تعتمد على المفاتيح البيومترية أو رموز الأمان المادية (مثل YubiKey) أو إرسال رابط سحري إلى البريد الإلكتروني. تقضي على مشكلة نسيان كلمات المرور وهجمات التصيد.</p>
+                    `
+                },
+                { type:'card', title:'🛂 ضوابط الوصول (Access Control)',
+                    content:`
+                    <p><strong>RBAC (التحكم القائم على الدور):</strong> يحدد صلاحيات بناءً على دور المستخدم (مدير، محرر، قارئ). يساعد على تبسيط إدارة الصلاحيات في المؤسسات الكبيرة.</p>
+                    <p><strong>ABAC (التحكم القائم على السمة):</strong> أكثر مرونة، يأخذ بعين الاعتبار سمات مثل: المستخدم (قسمه، تصريحه الأمني)، المصدر (نوع الجهاز، عنوان IP)، الوقت (ساعات العمل فقط). مثال: السماح بالوصول إلى ملفات حساسة فقط من داخل مكتب الشركة وأثناء الدوام الرسمي.</p>
+                    `
+                },
+                { type:'card', title:'🔒 ثالوث CIA – ركائز أمن المعلومات',
+                    content:`
+                    <h3>السرية (Confidentiality)</h3>
+                    <p>ضمان ألا يرى المعلومات إلا المخولون. الأدوات: التشفير (AES, RSA)، تصنيف البيانات، ضوابط الوصول. خرقها: تسريب بيانات العملاء، تجسس صناعي.</p>
+                    <h3>النزاهة (Integrity)</h3>
+                    <p>حماية البيانات من التعديل غير المصرح به، سواء كان خبيثاً أو عرضياً. الأدوات: التجزئة (SHA-256)، التواقيع الرقمية، سجلات التدقيق. خرقها: تغيير رصيد حساب بنكي، حذف سجلات.</p>
+                    <h3>التوافر (Availability)</h3>
+                    <p>ضمان أن النظام وبياناته في متناول المستخدمين عند الحاجة. الأدوات: موازنات الحمل، التكرار (خوادم احتياطية)، خطط التعافي من الكوارث. خرقها: هجمات DDoS، أعطال العتاد.</p>
+                    `
+                }
+            ],
+            mcq: [
+                { q:"What is the primary goal of software security?", opts:["Speed up development","Protect applications and data from threats","Improve user interface","Reduce hardware cost"], ans:1 },
+                { q:"Which type of software directly controls hardware components?", opts:["Application software","Operating system","Firmware","Middleware"], ans:2 },
+                { q:"Multi-Factor Authentication requires at least how many factors?", opts:["One","Two","Three","Four"], ans:1 },
+                { q:"Which of these is an example of 'something you have'?", opts:["Password","Fingerprint","Security token","Username"], ans:2 },
+                { q:"RBAC grants permissions based on:", opts:["Time of access","User's location","User's role","Device type"], ans:2 },
+                { q:"Which principle ensures data has not been altered improperly?", opts:["Confidentiality","Integrity","Availability","Authentication"], ans:1 },
+                { q:"A DDoS attack directly undermines which security goal?", opts:["Confidentiality","Integrity","Availability","Non-repudiation"], ans:2 },
+                { q:"What is the strongest way to store passwords?", opts:["Plain text","Encrypted with a reversible cipher","Hashed with a slow algorithm like bcrypt","Base64 encoded"], ans:2 },
+                { q:"ABAC considers attributes such as:", opts:["Only the password","User department, device, and location","CPU speed","Screen resolution"], ans:1 },
+                { q:"Which is NOT part of the CIA triad?", opts:["Confidentiality","Authorization","Integrity","Availability"], ans:1 }
+            ]
+        },
+        // Lecture 1 – Isolation, Least Privilege, Threat Model
+        {
+            title: "المحاضرة الثانية: العزل، الامتياز الأدنى، التجزئة ونموذج التهديد",
+            subtitle: "Isolation, Least Privilege & Threat Modeling",
+            sections: [
+                { type:'card', title:'📦 أنواع العزل في أمن البرمجيات',
+                    content:`
+                    <p>العزل يعني فصل المكونات بحيث لا يؤثر اختراق أحدها على الآخرين. تشمل الأنواع:</p>
+                    <ul>
+                        <li><strong>عزل العمليات (Process Isolation):</strong> كل عملية لها مساحة ذاكرة منفصلة، مما يمنع تطبيقاً خبيثاً من قراءة ذاكرة تطبيق آخر.</li>
+                        <li><strong>العزل الافتراضي (Virtualization):</strong> تستخدم الآلات الافتراضية (VMs) لفصل أنظمة تشغيل كاملة على نفس الخادم المادي، باستخدام مراقب افتراضي (Hypervisor).</li>
+                        <li><strong>عزل الشبكة:</strong> تقسيم الشبكة إلى شبكات فرعية VLANs وجدران حماية داخلية، مما يمنع المهاجم من التنقل الجانبي بسهولة.</li>
+                        <li><strong>عزل الامتيازات:</strong> عبر مبدأ الامتياز الأدنى، حيث تعمل الخدمات بحسابات محدودة الصلاحيات.</li>
+                        <li><strong>عزل قاعدة البيانات:</strong> في البيئات السحابية متعددة المستأجرين، يتم فصل بيانات كل عميل لمنع التسرب.</li>
+                        <li><strong>عزل الكود (Microservices):</strong> تقسيم التطبيق إلى خدمات صغيرة مستقلة، فإذا اختُرقت خدمة لا تسقط المنظومة كاملة.</li>
+                    </ul>
+                    `
+                },
+                { type:'card', title:'🔑 مبدأ الامتياز الأدنى (Least Privilege)',
+                    content:`
+                    <p>فكرة بسيطة لكنها قوية: <strong>لا تعطِ أحداً صلاحيات أكثر مما يحتاج</strong>. المستخدم العادي لا يحتاج صلاحيات مدير النظام. قاعدة البيانات للتطبيق يجب أن تستخدم حساباً له فقط صلاحيات SELECT, INSERT, UPDATE على جداول محددة، دون صلاحيات DROP أو DELETE الشاملة.</p>
+                    <p>التطبيق العملي يشمل: مراجعة دورية للصلاحيات، استخدام حسابات خدمة مخصصة بدلاً من الحسابات البشرية للعمليات التلقائية، وتفعيل Just-In-Time (JIT) access عند الحاجة المؤقتة فقط.</p>
+                    `
+                },
+                { type:'card', title:'🧩 التجزئة (Compartmentalization)',
+                    content:`
+                    <p>تقسيم النظام إلى مقصورات لا تثق ببعضها. في حال اختراق مقصورة، لا يمكن للمهاجم الوصول إلى مقصورة أخرى بدون تجاوز ضوابط أمنية إضافية. مثال عسكري: المعلومات "سري للغاية" معزولة تماماً عن "سري". في تطبيقات الويب، جلسة المستخدم معزولة عن جلسة مستخدم آخر عبر Session ID.</p>
+                    `
+                },
+                { type:'card', title:'🎯 نموذج التهديد (Threat Modeling)',
+                    content:`
+                    <p>عملية منهجية تبدأ قبل كتابة سطر واحد من الكود. الخطوات:</p>
+                    <ol>
+                        <li><strong>تحديد الأصول:</strong> ما الذي نحميه؟ بيانات المستخدمين، مفاتيح API، السجلات المالية.</li>
+                        <li><strong>رسم بنية النظام:</strong> تحديد تدفقات البيانات، نقاط الدخول، المكونات.</li>
+                        <li><strong>تحديد التهديدات:</strong> باستخدام أطر مثل STRIDE (انتحال، تلاعب، إنكار، كشف، حرمان، تصعيد).</li>
+                        <li><strong>تقييم المخاطر:</strong> تصنيفها حسب الشدة والاحتمالية.</li>
+                        <li><strong>تخطيط التخفيف:</strong> ما الإجراءات الأمنية التي ستُتخذ لمعالجة كل تهديد.</li>
+                    </ol>
+                    `
+                }
+            ],
+            mcq: [
+                { q:"Process isolation ensures that:", opts:["Processes share memory","One process cannot access another's memory","All processes run as admin","No multitasking"], ans:1 },
+                { q:"A hypervisor manages isolation between:", opts:["Databases","Networks","Virtual machines","Users"], ans:2 },
+                { q:"The Principle of Least Privilege requires:", opts:["Giving all users admin rights","Granting only necessary permissions","Disabling all access","Using default passwords"], ans:1 },
+                { q:"Network segmentation helps to:", opts:["Increase speed","Limit lateral movement of attackers","Remove firewalls","Encrypt all traffic"], ans:1 },
+                { q:"Microservices architecture improves security by:", opts:["Containing failures within a service","Using a single database for everything","Eliminating all APIs","Running everything as root"], ans:0 },
+                { q:"In threat modeling, STRIDE is used for:", opts:["Encryption","Identifying threats","Writing code","Testing speed"], ans:1 },
+                { q:"Compartmentalization ensures:", opts:["All parts share the same memory","A breach in one compartment stays isolated","No authentication is required","Data is public"], ans:1 },
+                { q:"Just-In-Time (JIT) access means:", opts:["Permanent admin rights","Temporary elevation of privileges when needed","No access ever","Unlimited access"], ans:1 },
+                { q:"Which is an example of database isolation?", opts:["All tenants share tables","Each tenant's data separated in multi-tenant cloud","Using one account for all apps","Storing data in plain text"], ans:1 },
+                { q:"Threat modeling should be performed:", opts:["After a breach","Early in the design phase","Only during testing","Never"], ans:1 }
+            ]
+        },
+        // Lecture 2 – Attack Vectors & DoS
+        {
+            title: "المحاضرة الثالثة: نواقل الهجوم، الحرمان من الخدمة، وحقن الكود",
+            subtitle: "Attack Vectors, DoS & Code Injection",
+            sections: [
+                { type:'card', title:'🎯 نواقل الهجوم (Attack Vectors) – طرق الدخول',
+                    content:`
+                    <p>أي مسار يمكن للمهاجم استخدامه للوصول إلى النظام. تشمل: رسائل التصيد، ثغرات البرمجيات، كلمات المرور الضعيفة، الأجهزة المفقودة، الموظفين غير المدرّبين. إدارة السطح الهجومي تعني تقليل هذه النواقل باستمرار.</p>
+                    <div class="highlight-box warning">مثال: ترك منفذ RDP (3389) مفتوحاً على الإنترنت دون حماية يشكل ناقل هجوم خطيراً.</div>
+                    `
+                },
+                { type:'card', title:'🚫 هجمات الحرمان من الخدمة (DoS / DDoS)',
+                    content:`
+                    <p>تهدف إلى جعل الخدمة غير متاحة. <strong>DoS</strong> من مصدر واحد، و <strong>DDoS</strong> من مصادر موزعة (شبكة روبوتات). تُنفذ عبر إغراق الهدف بحركة مرور (تضخيم DNS، فيضان SYN) أو استنزاف الموارد (بطء الاتصال). الدفاعات: تصفية المرور، الحد من المعدل، شبكات CDN، جدران حماية تطبيقات الويب.</p>
+                    `
+                },
+                { type:'card', title:'🤔 مشكلة النائب المرتبك (Confused Deputy)',
+                    content:`
+                    <p>برنامج لديه صلاحيات عالية يُخدع لإساءة استخدامها. مثال: خادم ويب يقوم بتحميل الملفات يسمح بكتابة مسار نسبي (../../) في اسم الملف، مما يمكن المهاجم من الوصول إلى ملفات النظام الحساسة كملف كلمات المرور.</p>
+                    `
+                },
+                { type:'card', title:'⬆️ تصعيد الامتيازات (Privilege Escalation)',
+                    content:`
+                    <p>عمودي: مستخدم عادي يحصل على صلاحيات root. أفقي: مستخدم يصل إلى بيانات مستخدم آخر بنفس المستوى. غالباً ما يحدث بسبب أخطاء في إعدادات النظام، ثغرات في kernel، أو سوء إدارة الجلسات.</p>
+                    `
+                },
+                { type:'card', title:'💉 حقن الكود (Code Injection)',
+                    content:`
+                    <p>إدخال كود خبيث يُنفذ لاحقاً. أشهر أنواعه:</p>
+                    <ul><li><strong>SQL Injection:</strong> التلاعب باستعلامات قاعدة البيانات عبر نماذج الويب.</li>
+                    <li><strong>XSS:</strong> حقن JavaScript في صفحات تعرض للمستخدمين لسرقة الجلسات.</li>
+                    <li><strong>Command Injection:</strong> تنفيذ أوامر نظام تشغيل عبر تطبيق ضعيف.</li></ul>
+                    <p>الوقاية: الاستعلامات المُعلمة (Prepared Statements)، ترميز المخرجات، التحقق الصارم من المدخلات.</p>
+                    `
+                }
+            ],
+            mcq: [
+                { q:"An attack vector is:", opts:["A defense tool","A path for an attacker to enter a system","A type of firewall","An encryption algorithm"], ans:1 },
+                { q:"DDoS attacks are carried out using:", opts:["A single machine","Many distributed sources (botnet)","Phishing emails","USB drives"], ans:1 },
+                { q:"The confused deputy problem involves:", opts:["User forgetting password","A program tricked into misusing its privileges","Network congestion","Hardware failure"], ans:1 },
+                { q:"Vertical privilege escalation gives an attacker:", opts:["Access to another user's session","Higher-level permissions (e.g., root)","Read-only access","A new password"], ans:1 },
+                { q:"SQL Injection targets:", opts:["Web server configuration","Database queries","Network routers","SSL certificates"], ans:1 },
+                { q:"XSS stands for:", opts:["Cross-Site Scripting","Extra Secure Socket","XML Secure Standard","Cross-System Security"], ans:0 },
+                { q:"Command injection allows an attacker to:", opts:["View database tables","Execute arbitrary operating system commands","Encrypt files","Draw on the screen"], ans:1 },
+                { q:"Which attack causes a service to become unavailable?", opts:["Phishing","DoS","XSS","SQLi"], ans:1 },
+                { q:"Prepared statements help prevent:", opts:["DDoS","SQL injection","Buffer overflow","Phishing"], ans:1 },
+                { q:"Tailgating is a physical form of:", opts:["DDoS","Social engineering","Code injection","Encryption"], ans:1 }
+            ]
+        },
+        // Lecture 3 – Defense strategies
+        {
+            title: "المحاضرة الرابعة: استراتيجيات الدفاع وتقنيات التحقق",
+            subtitle: "Defense Strategies, Sanitizers, Fuzzing & Symbolic Execution",
+            sections: [
+                { type:'card', title:'🛡️ دفاع متعدد الطبقات (Defense in Depth)',
+                    content:`
+                    <p>لا يوجد حل سحري واحد. الأمان الفعّال يتكون من طبقات: جدران الحماية، أنظمة كشف التسلل، الترميز الآمن، التشفير، اختبار الاختراق، المراقبة. إذا فشلت طبقة، تعمل الأخرى.</p>
+                    `
+                },
+                { type:'card', title:'✅ التحقق من البرمجيات (Verification)',
+                    content:`
+                    <p>Static Analysis (SAST): فحص الكود دون تنفيذ للبحث عن أنماط خطرة مثل استخدام دوال غير آمنة (gets, strcpy).</p>
+                    <p>Dynamic Analysis (DAST): اختبار التطبيق أثناء تشغيله لرؤية استجاباته للمدخلات الخبيثة.</p>
+                    `
+                },
+                { type:'card', title:'🧹 المطهرات (Sanitizers)',
+                    content:`
+                    <ul>
+                        <li><strong>AddressSanitizer (ASan):</strong> يكتشف تجاوز حدود المصفوفات واستخدام الذاكرة بعد تحريرها.</li>
+                        <li><strong>MemorySanitizer (MSan):</strong> يجد قراءة متغيرات غير مهيأة.</li>
+                        <li><strong>ThreadSanitizer (TSan):</strong> يكتشف سباقات البيانات بين الخيوط.</li>
+                        <li><strong>UndefinedBehaviorSanitizer (UBSan):</strong> يلتقط سلوكاً غير معرّف مثل تجاوز الأعداد الصحيحة.</li>
+                    </ul>
+                    `
+                },
+                { type:'card', title:'🎲 التمويه (Fuzzing)',
+                    content:`
+                    <p>توليد آلي لمدخلات عشوائية أو مشوهة لتطبيق ما ومراقبة سلوكه. إذا تعطل التطبيق أو تصرف بشكل غريب، فهناك ثغرة محتملة. <strong>Fuzzing الموجه بالتغطية</strong> (مثل AFL, libFuzzer) يستخدم تعليقات تنفيذية لتوليد مدخلات تصل إلى مسارات كود جديدة.</p>
+                    `
+                },
+                { type:'card', title:'🔮 التنفيذ الرمزي (Symbolic Execution)',
+                    content:`
+                    <p>بدلاً من تشغيل البرنامج بقيم فعلية، نشغله بقيم رمزية ونحل المعادلات المنطقية للوصول إلى مسارات نادرة. أدوات مثل KLEE يمكنها إيجاد مدخلات تؤدي إلى تعطل البرنامج أو سلوك غير آمن.</p>
+                    `
+                }
+            ],
+            mcq: [
+                { q:"AddressSanitizer primarily detects:", opts:["Thread races","Memory errors (buffer overflow, use-after-free)","Undefined behavior","Uninitialized reads"], ans:1 },
+                { q:"Fuzzing is a technique that:", opts:["Statically analyzes code","Sends random/malformed inputs to find crashes","Proves program correctness","Monitors network traffic"], ans:1 },
+                { q:"Coverage-guided fuzzing uses:", opts:["Manual test cases","Execution feedback to generate better inputs","Random numbers only","Static code metrics"], ans:1 },
+                { q:"Symbolic execution replaces concrete inputs with:", opts:["Random values","Symbolic variables and constraints","Zeroes only","Compiled code"], ans:1 },
+                { q:"Which sanitizer detects data races in multithreaded code?", opts:["ASan","MSan","TSan","UBSan"], ans:2 },
+                { q:"Static analysis (SAST) examines code:", opts:["While it runs","Without executing it","After deployment","On network packets"], ans:1 },
+                { q:"Defense in depth means:", opts:["Relying on a single security control","Layering multiple defenses","Using only encryption","Allowing all traffic"], ans:1 },
+                { q:"KLEE is a tool for:", opts:["Fuzzing","Symbolic execution","Network monitoring","Password cracking"], ans:1 },
+                { q:"libFuzzer is an example of:", opts:["Static analyzer","Coverage-guided fuzzing engine","Database scanner","Firewall"], ans:1 },
+                { q:"Dynamic analysis tests the application:", opts:["During coding","In a running state","After shutdown","Only source code"], ans:1 }
+            ]
+        },
+        // Lecture 4 – Intro Software Security, Risk & Secure Coding
+        {
+            title: "المحاضرة الخامسة: أمن البرمجيات، تقييم المخاطر، والترميز الآمن",
+            subtitle: "Software Security Foundations, Risk & Secure Coding",
+            sections: [
+                { type:'card', title:'📘 ما هو أمن البرمجيات؟',
+                    content:`
+                    <p>يركز على حماية التطبيق نفسه، الكود والبيانات. يتطلب دمج الأمان في كل مرحلة: التخطيط، التصميم، التطوير، الاختبار، النشر، والصيانة. يشمل ذلك إدارة الثغرات، التحكم بالوصول، التشفير، والمراقبة.</p>
+                    `
+                },
+                { type:'card', title:'📋 تقييم المخاطر (Risk Assessment)',
+                    content:`
+                    <p>عملية تحديد الأصول (مثلاً: قاعدة بيانات العملاء)، التهديدات (مخترق خارجي، موظف مهمل)، الثغرات (عدم وجود تصحيح أمني)، ثم تحليل الأثر والاحتمالية. تُصنف المخاطر إلى عالية، متوسطة، منخفضة. استراتيجيات التعامل: تجنب (عدم تخزين بيانات حساسة أصلاً)، تقليل (تشفير البيانات)، نقل (تأمين سيبراني)، قبول (إذا كانت التكلفة أعلى من الضرر).</p>
+                    `
+                },
+                { type:'card', title:'💻 الترميز الآمن – المبادئ',
+                    content:`
+                    <ul>
+                        <li><strong>التحقق من المدخلات:</strong> لا تثق أبداً بإدخال المستخدم. استخدم القوائم البيضاء (allowlist).</li>
+                        <li><strong>ترميز المخرجات:</strong> عند عرض بيانات مصدرها المستخدم، حولها إلى HTML entities لمنع XSS.</li>
+                        <li><strong>إدارة الأخطاء:</strong> لا تكشف رسائل خطأ تفصيلية (مثل تتبع المكدس) للمستخدم، بل سجلها داخلياً.</li>
+                        <li><strong>التشفير:</strong> استخدم مكتبات مثبتة ولا تخترع خوارزمياتك الخاصة.</li>
+                        <li><strong>التحكم بالوصول:</strong> تأكد من الصلاحيات في الخادم، وليس فقط في واجهة المستخدم.</li>
+                    </ul>
+                    `
+                }
+            ],
+            mcq: [
+                { q:"Software security focuses primarily on:", opts:["Network firewalls","Protecting the application and its data","Physical security","Employee training"], ans:1 },
+                { q:"In risk assessment, an asset is:", opts:["A weakness","Something of value to protect","An attack method","A software bug"], ans:1 },
+                { q:"Risk avoidance means:", opts:["Accepting the risk","Eliminating the activity that creates risk","Transferring risk to another party","Reducing likelihood"], ans:1 },
+                { q:"Which is a secure coding practice?", opts:["Trusting all user input","Using allowlist input validation","Displaying stack traces to users","Storing passwords in plain text"], ans:1 },
+                { q:"SAST stands for:", opts:["Static Application Security Testing","Software Analysis Security Tool","Secure Application Standard Test","Systematic Attack Simulation Tool"], ans:0 },
+                { q:"Output encoding helps prevent:", opts:["SQL injection","Cross-Site Scripting (XSS)","Denial of Service","Buffer overflow"], ans:1 },
+                { q:"Risk transfer often involves:", opts:["Ignoring the risk","Buying cybersecurity insurance","Closing the business","Deleting all data"], ans:1 },
+                { q:"Secure error handling means:", opts:["Showing database errors to users","Logging detailed errors internally but showing generic messages to users","No logging at all","Printing passwords in errors"], ans:1 },
+                { q:"The principle 'Fail Securely' means:", opts:["The system should crash completely","When a failure occurs, the system remains in a secure state","Display all data during failure","Bypass authentication on failure"], ans:1 },
+                { q:"Which is NOT a risk mitigation strategy?", opts:["Avoidance","Acceptance","Ignorance","Reduction"], ans:2 }
+            ]
+        },
+        // Lecture 5 – SSDLC, Social Engineering, Data & Web App Security
+        {
+            title: "المحاضرة السادسة: SSDLC، الهندسة الاجتماعية، وأمن تطبيقات الويب",
+            subtitle: "SSDLC, Social Engineering & Web Application Security",
+            sections: [
+                { type:'card', title:'🔄 دورة حياة تطوير البرمجيات الآمنة (SSDLC)',
+                    content:`
+                    <p>دمج الأمان في كل مرحلة:</p>
+                    <ol>
+                        <li><strong>المتطلبات:</strong> تحديد متطلبات الأمان (مثل: يجب تشفير البيانات، المصادقة متعددة العوامل).</li>
+                        <li><strong>التصميم:</strong> نمذجة التهديدات، رسم بنية آمنة.</li>
+                        <li><strong>التنفيذ:</strong> ترميز آمن، مراجعات زملاء.</li>
+                        <li><strong>الاختبار:</strong> SAST, DAST, اختبار الاختراق.</li>
+                        <li><strong>النشر:</strong> تكوين آمن (تعطيل الخدمات غير الضرورية).</li>
+                        <li><strong>الصيانة:</strong> التصحيح المستمر ومراقبة الثغرات.</li>
+                    </ol>
+                    `
+                },
+                { type:'card', title:'🎭 الهندسة الاجتماعية (Social Engineering)',
+                    content:`
+                    <p>استهداف العامل البشري. تشمل: التصيد (رسائل بريد إلكتروني مزيفة)، انتحال الشخصية (الاتصال هاتفياً بدعم فني وهمي)، الإغراء (ترك USB مصاب في موقف السيارات)، التتبع (الدخول خلف موظف). الدفاع: التدريب المستمر، تمارين محاكاة، سياسة "لا تشارك كلمة مرورك مع أحد".</p>
+                    `
+                },
+                { type:'card', title:'🔐 أمن البيانات والتشفير',
+                    content:`
+                    <p><strong>التشفير المتماثل</strong> (AES) سريع، مناسب لكميات كبيرة، لكن مشكلة تبادل المفتاح. <strong>التشفير غير المتماثل</strong> (RSA, ECC) يستخدم مفتاحاً عاماً وخاصاً، يحل مشكلة التبادل لكنه أبطأ. عملياً نستخدمهما معاً: تشفير غير متماثل لتبادل مفتاح جلسة، ثم متماثل لنقل البيانات.</p>
+                    `
+                },
+                { type:'card', title:'🌐 أمن تطبيقات الويب',
+                    content:`
+                    <p>أهم التهديدات حسب OWASP Top 10: SQL Injection، XSS، ثغرات المصادقة، المكونات القديمة. الدفاع: WAF (جدار حماية تطبيقات الويب) عند الطبقة 7، استخدام Prepared Statements، ترميز المخرجات، تحديث المكتبات باستمرار.</p>
+                    <div class="highlight-box danger">تذكير: تطبيق الويب المكشوف على الإنترنت هو هدف دائم للمسح الآلي. أمانه يجب أن يكون قوياً منذ اللحظة الأولى.</div>
+                    `
+                }
+            ],
+            mcq: [
+                { q:"In SSDLC, security requirements are defined in which phase?", opts:["Testing","Deployment","Requirements","Maintenance"], ans:2 },
+                { q:"Phishing is a type of:", opts:["DDoS","Social engineering","Encryption","Firewall"], ans:1 },
+                { q:"Symmetric encryption uses:", opts:["Public and private keys","The same key for encryption and decryption","No key","Only private key"], ans:1 },
+                { q:"A WAF operates at which OSI layer?", opts:["Layer 3","Layer 4","Layer 7 (Application)","Layer 1"], ans:2 },
+                { q:"Which OWASP Top 10 item is mitigated by using parameterized queries?", opts:["Broken Authentication","SQL Injection","XSS","Security Misconfiguration"], ans:1 },
+                { q:"The best defense against XSS is:", opts:["Disabling JavaScript completely","Output encoding and Content Security Policy","Using only plain text","Strong passwords"], ans:1 },
+                { q:"Asymmetric encryption is often used to:", opts:["Encrypt large files quickly","Exchange session keys securely","Replace hashing","Generate random numbers"], ans:1 },
+                { q:"Tailgating is prevented by:", opts:["Strong passwords","Physical access controls and awareness","Firewalls","Antivirus"], ans:1 },
+                { q:"Patch management belongs to which SSDLC phase?", opts:["Design","Implementation","Maintenance","Requirements"], ans:2 },
+                { q:"Baiting attacks often use:", opts:["Fake emails offering prizes","Infected USB drives left in public places","SQL injection","Buffer overflow"], ans:1 }
+            ]
+        }
+    ];
+
+    let currentLecture = 0;
+    let userAnswers = {};
+    let resultsShown = {};
+
+    function showLecture(index) {
+        currentLecture = index;
+        document.querySelectorAll('.nav-tab').forEach((tab,i)=>tab.classList.toggle('active', i===index));
+        const lecture = lectures[index];
+        const container = document.getElementById('mainContent');
+        let html = `<div class="lecture-section active"><h1 class="lecture-title">📖 ${lecture.title} <span class="badge">${lecture.subtitle}</span></h1>`;
+        lecture.sections.forEach(sec => {
+            if(sec.type==='card') html += `<div class="card"><h2>${sec.title}</h2>${sec.content}</div>`;
+            else html += sec.content;
+        });
+        html += `<div class="mcq-container" id="mcqBox${index}"><h2>📝 English MCQ Test – Check Your Understanding</h2>`;
+        lecture.mcq.forEach((item, qi) => {
+            html += `<div class="mcq-question" id="q${index}_${qi}"><p>${qi+1}. ${item.q}</p>`;
+            item.opts.forEach((opt, oi) => {
+                html += `<label class="mcq-option" id="opt${index}_${qi}_${oi}">
+                    <input type="radio" name="mcq${index}_${qi}" value="${oi}" onchange="selectOption(${index},${qi},${oi})"> ${opt}
+                </label>`;
+            });
+            html += `</div>`;
+        });
+        html += `<div class="btn-group">
+            <button class="btn btn-primary" onclick="checkAnswers(${index})">✅ Submit Answers</button>
+            <button class="btn btn-outline" onclick="resetMCQ(${index})">🔄 Reset</button>
+        </div><div id="resultBox${index}"></div></div></div>`;
+        container.innerHTML = html;
+        if(!userAnswers[index]) userAnswers[index] = {};
+        if(!resultsShown[index]) resultsShown[index] = false;
+        if(resultsShown[index]) restoreMCQState(index);
+        window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function selectOption(lecIdx, qi, oi) {
+        if(resultsShown[lecIdx]) return;
+        if(!userAnswers[lecIdx]) userAnswers[lecIdx] = {};
+        userAnswers[lecIdx][qi] = oi;
+        const opts = document.querySelectorAll(`#q${lecIdx}_${qi} .mcq-option`);
+        opts.forEach(o => o.classList.remove('selected'));
+        document.getElementById(`opt${lecIdx}_${qi}_${oi}`)?.classList.add('selected');
+    }
+
+    function checkAnswers(lecIdx) {
+        if(resultsShown[lecIdx]) return;
+        const lecture = lectures[lecIdx];
+        for(let qi=0; qi<lecture.mcq.length; qi++) {
+            if(userAnswers[lecIdx][qi] === undefined) {
+                alert('Please answer all questions before submitting.');
+                return;
+            }
+        }
+        let correct = 0;
+        for(let qi=0; qi<lecture.mcq.length; qi++) {
+            const userAns = userAnswers[lecIdx][qi];
+            const correctAns = lecture.mcq[qi].ans;
+            const opts = document.querySelectorAll(`#q${lecIdx}_${qi} .mcq-option`);
+            opts.forEach((opt,oi) => {
+                opt.style.pointerEvents = 'none';
+                opt.querySelector('input').disabled = true;
+                if(oi===correctAns) opt.classList.add('correct');
+                if(oi===userAns && oi!==correctAns) opt.classList.add('wrong');
+            });
+            if(userAns===correctAns) correct++;
+        }
+        resultsShown[lecIdx] = true;
+        const percent = Math.round((correct/lecture.mcq.length)*100);
+        let cls, emoji, msg;
+        if(percent>=90){cls='excellent';emoji='🏆';msg='Excellent!';}
+        else if(percent>=70){cls='good';emoji='👍';msg='Good job!';}
+        else if(percent>=50){cls='fair';emoji='📚';msg='Fair – review the material.';}
+        else {cls='poor';emoji='💪';msg='Needs improvement – study again.';}
+        document.getElementById('resultBox'+lecIdx).innerHTML = `<div class="result-box ${cls}">${emoji} ${msg}<br>You answered <strong>${correct}</strong> out of <strong>${lecture.mcq.length}</strong> correctly (${percent}%).</div>`;
+    }
+
+    function restoreMCQState(lecIdx) {
+        if(!userAnswers[lecIdx]) return;
+        const lecture = lectures[lecIdx];
+        for(let qi=0; qi<lecture.mcq.length; qi++) {
+            const userAns = userAnswers[lecIdx][qi];
+            if(userAns===undefined) continue;
+            const correctAns = lecture.mcq[qi].ans;
+            const opts = document.querySelectorAll(`#q${lecIdx}_${qi} .mcq-option`);
+            opts.forEach((opt,oi) => {
+                opt.style.pointerEvents = 'none';
+                opt.querySelector('input').disabled = true;
+                if(oi===correctAns) opt.classList.add('correct');
+                if(oi===userAns && oi!==correctAns) opt.classList.add('wrong');
+                if(oi===userAns) opt.querySelector('input').checked = true;
+            });
+        }
+        let correct = 0;
+        for(let qi=0; qi<lecture.mcq.length; qi++) {
+            if(userAnswers[lecIdx][qi]===lecture.mcq[qi].ans) correct++;
+        }
+        const percent = Math.round((correct/lecture.mcq.length)*100);
+        let cls, emoji, msg;
+        if(percent>=90){cls='excellent';emoji='🏆';msg='Excellent!';}
+        else if(percent>=70){cls='good';emoji='👍';msg='Good job!';}
+        else if(percent>=50){cls='fair';emoji='📚';msg='Fair – review the material.';}
+        else {cls='poor';emoji='💪';msg='Needs improvement – study again.';}
+        const rb = document.getElementById('resultBox'+lecIdx);
+        if(rb) rb.innerHTML = `<div class="result-box ${cls}">${emoji} ${msg}<br>You answered <strong>${correct}</strong> out of <strong>${lecture.mcq.length}</strong> correctly (${percent}%).</div>`;
+    }
+
+    function resetMCQ(lecIdx) {
+        resultsShown[lecIdx] = false;
+        userAnswers[lecIdx] = {};
+        const lecture = lectures[lecIdx];
+        for(let qi=0; qi<lecture.mcq.length; qi++) {
+            const opts = document.querySelectorAll(`#q${lecIdx}_${qi} .mcq-option`);
+            opts.forEach(opt => {
+                opt.classList.remove('selected','correct','wrong');
+                opt.style.pointerEvents = 'auto';
+                opt.querySelector('input').disabled = false;
+                opt.querySelector('input').checked = false;
+            });
+        }
+        document.getElementById('resultBox'+lecIdx).innerHTML = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>showLecture(0));
+</script>
+</body>
+</html>
